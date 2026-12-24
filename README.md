@@ -211,6 +211,26 @@ $mobile = $details->mobile; # mobile carrier info
 $is_proxy = $details->anonymous->{is_proxy}; # false
 ```
 
+### Max API
+
+The library also supports the [Max API](https://ipinfo.io/developers/max-api), which provides all the Plus data plus residential proxy detection in the `anonymous` object. Authentication with your token is required.
+
+```perl
+use Geo::IPinfoMax;
+
+$access_token = '123456789abc';
+$ipinfo = Geo::IPinfoMax->new(token => $access_token);
+
+$details = $ipinfo->info('102.214.45.113');
+$ip = $details->ip; # 102.214.45.113
+$is_anonymous = $details->is_anonymous; # true
+$is_res_proxy = $details->anonymous->is_res_proxy; # true
+$last_seen = $details->anonymous->last_seen; # 2026-08-21
+$percent_days_seen = $details->anonymous->percent_days_seen; # 100
+```
+
+`last_seen` and `percent_days_seen` are not returned for every IP, in which case they are `undef`.
+
 ### Residential Proxy API
 
 The library also supports the [Residential Proxy API](https://ipinfo.io/developers/residential-proxy-api), which allows you to check if an IP address is a residential proxy. Authentication with your token is required.
